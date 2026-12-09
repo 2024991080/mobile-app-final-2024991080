@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:recipe_explorer/main.dart';
@@ -9,5 +10,19 @@ void main() {
 
     // The app bar should show our app name.
     expect(find.text('Pawan Kitchen'), findsOneWidget);
+  });
+
+  testWidgets('Tapping a tab opens that screen', (WidgetTester tester) async {
+    await tester.pumpWidget(const PawanKitchenApp());
+
+    // Tap the Search tab and check that the Search screen is shown.
+    await tester.tap(find.byIcon(Icons.search));
+    await tester.pump();
+    expect(find.text('Search for meals here.'), findsOneWidget);
+
+    // Tap the Favorites tab and check that the Favorites screen is shown.
+    await tester.tap(find.byIcon(Icons.favorite));
+    await tester.pump();
+    expect(find.text('Your favorite meals will appear here.'), findsOneWidget);
   });
 }
