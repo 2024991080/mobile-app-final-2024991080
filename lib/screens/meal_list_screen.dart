@@ -4,6 +4,7 @@ import '../models/meal.dart';
 import '../services/meal_api.dart';
 import '../widgets/error_view.dart';
 import '../widgets/meal_card.dart';
+import 'meal_detail_screen.dart';
 
 // Shows all meals in one category, for example "Seafood".
 // The Home screen passes the category name in when it opens this screen.
@@ -53,6 +54,17 @@ class _MealListScreenState extends State<MealListScreen> {
     }
   }
 
+  // Opens the Meal Detail screen for the tapped meal.
+  void _openMeal(Meal meal) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            MealDetailScreen(mealId: meal.id, mealName: meal.name),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -81,8 +93,9 @@ class _MealListScreenState extends State<MealListScreen> {
       padding: const EdgeInsets.symmetric(vertical: 8),
       itemCount: _meals.length,
       itemBuilder: (context, index) {
-        // Tapping a meal will open the detail screen (Milestone 7).
-        return MealCard(meal: _meals[index]);
+        final meal = _meals[index]; // the meal for this row
+        // Tapping the row opens the full recipe.
+        return MealCard(meal: meal, onTap: () => _openMeal(meal));
       },
     );
   }
