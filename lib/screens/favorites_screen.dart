@@ -9,9 +9,7 @@ class FavoritesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Favorites')),
-      body: const Center(
-        child: Text('Your favorite meals will appear here.'),
-      ),
+      body: const Center(child: Text('Your favorite meals will appear here.')),
     );
   }
 }

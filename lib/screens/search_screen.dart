@@ -9,9 +9,7 @@ class SearchScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Search')),
-      body: const Center(
-        child: Text('Search for meals here.'),
-      ),
+      body: const Center(child: Text('Search for meals here.')),
     );
   }
 }

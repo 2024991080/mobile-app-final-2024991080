@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/category.dart';
 import '../services/meal_api.dart';
 import '../widgets/error_view.dart';
+import 'meal_list_screen.dart';
 
 // Home tab: shows all meal categories in a grid.
 // It is a StatefulWidget because the screen changes:
@@ -51,8 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
       // We catch the error so the app does not crash.
       if (!mounted) return;
       setState(() {
-        _errorMessage =
-            'Could not load categories.\nPlease check your internet connection.';
+        _errorMessage = 'Could not load categories.\nPlease check your internet connection.';
         _isLoading = false;
       });
     }
@@ -90,39 +90,56 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  // Opens the Meal List screen for the tapped category.
+  void _openCategory(Category category) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => MealListScreen(categoryName: category.name),
+      ),
+    );
+  }
+
   // One square in the grid: the category image and its name.
   Widget _buildCategoryCard(Category category) {
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        children: [
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Image.network(
-                category.imageUrl,
-                fit: BoxFit.contain,
-                // If the image cannot load, show an icon instead of an error.
-                errorBuilder: (context, error, stackTrace) =>
-                    const Icon(Icons.restaurant, size: 48, color: Colors.grey),
+      // InkWell makes its child tappable and shows a ripple effect.
+      child: InkWell(
+        onTap: () => _openCategory(category),
+        child: Column(
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Image.network(
+                  category.imageUrl,
+                  fit: BoxFit.contain,
+                  // If the image cannot load, show an icon instead of an error.
+                  errorBuilder: (context, error, stackTrace) => const Icon(
+                    Icons.restaurant,
+                    size: 48,
+                    color: Colors.grey,
+                  ),
+                ),
               ),
             ),
-          ),
-          Container(
-            width: double.infinity,
-            color: Colors.blue,
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(
-              category.name,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
+            Container(
+              width: double.infinity,
+              color: Colors.blue,
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Text(
+                category.name,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

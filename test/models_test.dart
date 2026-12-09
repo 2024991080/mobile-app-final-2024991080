@@ -8,7 +8,8 @@ void main() {
     final category = Category.fromJson({
       'idCategory': '2',
       'strCategory': 'Chicken',
-      'strCategoryThumb': 'https://www.themealdb.com/images/category/chicken.png',
+      'strCategoryThumb':
+          'https://www.themealdb.com/images/category/chicken.png',
       'strCategoryDescription': 'Chicken is a type of bird.',
     });
 
