@@ -44,7 +44,8 @@ class Meal {
       name: json['strMeal'] ?? '',
       imageUrl: json['strMealThumb'] ?? '',
       category: json['strCategory'] ?? '',
-      area: json['strArea'] ?? '',
+      // Some meals have no strArea, so then we use strCountry instead.
+      area: json['strArea'] ?? json['strCountry'] ?? '',
       instructions: json['strInstructions'] ?? '',
       ingredients: ingredients,
     );

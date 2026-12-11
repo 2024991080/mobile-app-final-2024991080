@@ -54,4 +54,13 @@ void main() {
     expect(meal.category, ''); // missing, so it becomes empty text
     expect(meal.ingredients, isEmpty);
   });
+
+  test('Meal uses strCountry when strArea is missing', () {
+    final meal = Meal.fromJson({'strArea': null, 'strCountry': 'Belgium'});
+    expect(meal.area, 'Belgium');
+
+    // When both are there, strArea is used.
+    final other = Meal.fromJson({'strArea': 'Thai', 'strCountry': 'Thailand'});
+    expect(other.area, 'Thai');
+  });
 }
