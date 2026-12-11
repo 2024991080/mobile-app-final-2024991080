@@ -12,7 +12,7 @@ class MealApi {
   static const String baseUrl = 'https://www.themealdb.com/api/json/v1/1';
 
   // Sends a GET request and returns the JSON answer as a Map.
-  // All four methods below use this helper, so the error checks
+  // All the methods below use this helper, so the error checks
   // are written only once.
   Future<Map<String, dynamic>> _getJson(String path) async {
     final response = await http
@@ -53,6 +53,14 @@ class MealApi {
     if (list.isEmpty) {
       return null;
     }
+    return Meal.fromJson(list.first);
+  }
+
+  // Random Meal button (bonus): one random meal.
+  // The API sends a list with one meal in it, so we take the first one.
+  Future<Meal> fetchRandomMeal() async {
+    final data = await _getJson('random.php');
+    final List list = data['meals'] ?? [];
     return Meal.fromJson(list.first);
   }
 
