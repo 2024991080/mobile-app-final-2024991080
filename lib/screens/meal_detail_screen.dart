@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
+import '../services/favorites_storage.dart';
 import '../services/meal_api.dart';
 import '../widgets/error_view.dart';
 
@@ -23,11 +24,13 @@ class MealDetailScreen extends StatefulWidget {
 
 class _MealDetailScreenState extends State<MealDetailScreen> {
   final MealApi _api = MealApi();
+  final FavoritesStorage _storage = FavoritesStorage();
 
-  // The three things this screen remembers:
+  // The four things this screen remembers:
   Meal? _meal; // the recipe. The ? means it can be null (not loaded yet)
   bool _isLoading = true; // true while we wait for the internet
   String? _errorMessage; // null means "no error"
+  bool _isFavorite = false; // true = full heart, false = empty heart
 
   // Runs ONCE, when the screen opens: start downloading the recipe.
   @override
@@ -46,10 +49,13 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
     try {
       // Ask the API for the recipe with this id, and wait for the answer.
       final meal = await _api.fetchMealDetails(widget.mealId);
+      // Ask the phone if this meal is already saved.
+      final isFavorite = await _storage.isFavorite(widget.mealId);
       // If the user already left this screen, stop here.
       if (!mounted) return;
       setState(() {
         _meal = meal; // null if no meal has this id
+        _isFavorite = isFavorite;
         _isLoading = false;
       });
     } catch (error) {
@@ -62,10 +68,40 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
     }
   }
 
+  // Runs when the heart is tapped: adds or removes the favorite.
+  Future<void> _toggleFavorite(Meal meal) async {
+    // Change the heart first, so the user sees it immediately.
+    // ! means "not": true becomes false, and false becomes true.
+    setState(() {
+      _isFavorite = !_isFavorite;
+    });
+
+    // Then save the change on the phone.
+    if (_isFavorite) {
+      await _storage.addFavorite(meal);
+    } else {
+      await _storage.removeFavorite(meal.id);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final meal = _meal; // null while the recipe is loading
+
     return Scaffold(
-      appBar: AppBar(title: Text(widget.mealName)),
+      appBar: AppBar(
+        title: Text(widget.mealName),
+        // actions = the buttons on the right side of the top bar.
+        actions: [
+          // Show the heart only when the recipe has loaded.
+          if (meal != null)
+            IconButton(
+              // Full heart = favorite, empty heart = not a favorite.
+              icon: Icon(_isFavorite ? Icons.favorite : Icons.favorite_border),
+              onPressed: () => _toggleFavorite(meal),
+            ),
+        ],
+      ),
       body: _buildBody(),
     );
   }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:recipe_explorer/screens/meal_detail_screen.dart';
 import 'package:recipe_explorer/screens/meal_list_screen.dart';
@@ -36,6 +37,9 @@ const detailScreen = MaterialApp(
 );
 
 void main() {
+  // Before each test: start with an empty pretend storage.
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   testWidgets('Detail screen shows the full recipe', (tester) async {
     await withFakeInternet(
       (request) => http.Response(

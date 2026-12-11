@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:recipe_explorer/screens/search_screen.dart';
 
@@ -30,6 +31,9 @@ Future<void> search(WidgetTester tester, String text) async {
 }
 
 void main() {
+  // Before each test: start with an empty pretend storage.
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   testWidgets('Search sends the typed text and shows the meals', (
     tester,
   ) async {

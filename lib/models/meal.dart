@@ -49,4 +49,12 @@ class Meal {
       ingredients: ingredients,
     );
   }
+
+  // The opposite of fromJson: turns a Meal into JSON data (a Map).
+  // We use it to save a favorite on the phone.
+  // A list row only needs these three values. The full recipe is
+  // downloaded again when the user opens the meal.
+  Map<String, dynamic> toJson() {
+    return {'idMeal': id, 'strMeal': name, 'strMealThumb': imageUrl};
+  }
 }
