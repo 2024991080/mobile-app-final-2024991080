@@ -88,15 +88,22 @@ class _MealListScreenState extends State<MealListScreen> {
       return const Center(child: Text('No meals found in this category.'));
     }
 
-    // ListView.builder creates one MealCard for each meal.
-    return ListView.builder(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      itemCount: _meals.length,
-      itemBuilder: (context, index) {
-        final meal = _meals[index]; // the meal for this row
-        // Tapping the row opens the full recipe.
-        return MealCard(meal: meal, onTap: () => _openMeal(meal));
-      },
+    // RefreshIndicator = pull-to-refresh (bonus).
+    // When the user pulls the list down, it runs _loadMeals again.
+    return RefreshIndicator(
+      onRefresh: _loadMeals,
+      // ListView.builder creates one MealCard for each meal.
+      child: ListView.builder(
+        // Lets the user pull even when the list is short.
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        itemCount: _meals.length,
+        itemBuilder: (context, index) {
+          final meal = _meals[index]; // the meal for this row
+          // Tapping the row opens the full recipe.
+          return MealCard(meal: meal, onTap: () => _openMeal(meal));
+        },
+      ),
     );
   }
 }
