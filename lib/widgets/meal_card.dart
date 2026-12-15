@@ -39,10 +39,10 @@ class MealCard extends StatelessWidget {
           ),
         ),
 
-        // MIDDLE: the meal name.
+        // MIDDLE: the meal name, in bold text.
         title: Text(
           meal.name,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
 
         // RIGHT: a small arrow ">" that shows the row can be tapped.

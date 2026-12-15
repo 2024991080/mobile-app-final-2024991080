@@ -106,7 +106,7 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 88),
         itemCount: _categories.length,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2, // 2 items in each row
+          crossAxisCount: 3, // 3 items in each row
           crossAxisSpacing: 12,
           mainAxisSpacing: 12,
         ),
